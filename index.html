@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Vortex evaluates software transformations proposed by coding agents, anticipating change, checking evidence, and preserving intent.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VORTEX — Meaning must survive execution">
+<meta property="og:description" content="A transformation-evaluation system for software built by coding agents.">
+<script>document.documentElement.classList.add("js");</script>
+<title>VORTEX — Meaning must survive execution</title>
+<style>
+:root{
+  --bg:#080b12;--panel:#101622;--panel2:#141d2b;--line:rgba(185,205,232,.13);
+  --text:#edf3fb;--muted:#91a0b5;--cyan:#83e6f2;--blue:#829cff;
+  --green:#8ce0b1;--amber:#f2c47c;--red:#f18d9a;--max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b2b45 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+button{font:inherit}
+.skip-link{position:fixed;top:12px;left:12px;z-index:10;padding:10px 14px;border:1px solid var(--cyan);border-radius:8px;background:var(--panel);color:var(--text);transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:750;letter-spacing:.23em}
+.brand-mark{width:28px;height:28px;border:1px solid #6ccbdc;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 24px #64d9ed33}
+.brand-mark:after{content:"";width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 13px var(--cyan)}
+.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:var(--text)}
+.nav-cta,.button{border:1px solid rgba(131,230,242,.38);background:rgba(131,230,242,.08);color:var(--text);padding:10px 16px;border-radius:999px;font-size:13px;cursor:pointer;transition:.2s}
+.nav-cta:hover,.button:hover{background:rgba(131,230,242,.16);transform:translateY(-1px)}
+.hero{padding:105px 0 80px;text-align:center;position:relative;overflow:hidden}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.065em;margin:22px auto 22px;max-width:900px;font-weight:620}
+h1 span{background:linear-gradient(100deg,#fff 15%,#9eeaf1 60%,#a7b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:690px;margin:0 auto;color:#aab8ca;font-size:clamp(16px,2vw,19px);line-height:1.75}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin:30px 0 46px;flex-wrap:wrap}
+.button.primary{background:var(--cyan);color:#071117;border-color:var(--cyan);font-weight:700}
+.button.secondary{background:transparent;border-color:var(--line)}
+.visual-shell{max-width:950px;margin:0 auto;border:1px solid rgba(158,194,225,.19);border-radius:22px;background:linear-gradient(145deg,rgba(23,35,53,.9),rgba(9,14,23,.95));padding:20px;box-shadow:0 30px 100px #0008,inset 0 1px #ffffff0c;text-align:left}
+.visual-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:8px;color:var(--green);letter-spacing:.08em}
+.live:before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.vortex-svg{display:block;width:100%;height:auto;max-height:360px;margin:5px auto}
+.visual-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.metric b{display:block;font-size:20px;font-weight:600;letter-spacing:-.04em}
+.metric small{color:var(--muted);font-size:11px}
+section{padding:92px 0}
+.section-head{max-width:700px;margin-bottom:38px}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.05em;font-weight:590;margin:13px 0 15px}
+.section-head p{color:var(--muted);font-size:17px;margin:0;max-width:650px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:linear-gradient(150deg,#141e2c,#0d131e);border:1px solid var(--line);border-radius:17px;padding:24px;min-height:210px}
+.card .num{font-size:11px;color:var(--cyan);letter-spacing:.16em}
+.card h3{font-size:19px;margin:20px 0 8px;letter-spacing:-.025em}
+.card p{color:var(--muted);font-size:14px;margin:0;line-height:1.7}
+.flow{display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr;align-items:center;gap:8px}
+.flow-card{padding:22px;border:1px solid var(--line);background:#101824;border-radius:15px;min-height:150px}
+.flow-card strong{display:block;margin:10px 0 5px}
+.flow-card p{color:var(--muted);font-size:13px;margin:0}
+.flow-icon{font-size:22px;color:var(--cyan)}
+.arrow{text-align:center;color:#71849b;font-size:24px}
+.prediction{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.chart-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,#121c2a,#0b111b);padding:22px}
+.chart-title{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#dce7f5}
+.legend{display:flex;gap:18px;color:var(--muted);font-size:11px;margin:12px 0}
+.legend i{display:inline-block;width:15px;height:2px;vertical-align:middle;margin-right:6px}
+.chart{width:100%;height:auto;display:block}
+.chart-note{font-size:12px;color:var(--muted);margin-top:10px}
+.list{display:grid;gap:16px}
+.list-item{display:flex;gap:14px}
+.check{flex:0 0 26px;height:26px;border:1px solid #79d9b1;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:13px}
+.list-item b{display:block;font-size:15px;margin-bottom:3px}
+.list-item p{margin:0;color:var(--muted);font-size:13px}
+.memory-band{border:1px solid rgba(131,230,242,.2);border-radius:22px;padding:34px;background:radial-gradient(ellipse at 90% 0%,#25435a66,transparent 48%),#101824}
+.memory-band h2{max-width:700px}
+.memory-band p{max-width:720px;color:var(--muted)}
+.memory-loop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:28px}
+.memory-step{border:1px solid var(--line);background:#ffffff05;border-radius:12px;padding:14px 12px}
+.memory-step small{color:var(--cyan);font-size:10px;letter-spacing:.12em}
+.memory-step b{display:block;font-size:13px;margin-top:6px}
+.quote{padding:100px 0;text-align:center}
+.quote blockquote{font-size:clamp(30px,5.4vw,60px);line-height:1.12;letter-spacing:-.05em;max-width:900px;margin:0 auto;font-weight:550}
+.quote blockquote span{color:var(--cyan)}
+.quote p{color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){
+ .navlinks{display:none}.hero{padding:78px 0 55px}.visual-shell{padding:13px}.visual-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:last-child{display:block;grid-column:1/-1}
+ section{padding:68px 0}.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:9px}.arrow{transform:rotate(90deg)}
+ .prediction{grid-template-columns:1fr}.memory-loop{grid-template-columns:1fr 1fr}.memory-step:last-child{grid-column:span 2}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{transition:none!important;animation:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="wrap" id="top">
+  <nav aria-label="Primary navigation">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span> VORTEX</a>
+    <div class="navlinks"><a href="#model">The model</a><a href="#prediction">Prediction</a><a href="#learning">Learning loop</a></div>
+    <a class="nav-cta" href="#principle">Explore the idea ↗</a>
+  </nav>
+</header>
+
+<main id="main-content">
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="eyebrow">A new control layer for AI-driven software</div>
+  <h1 id="hero-title">Code is generated.<br><span>Meaning must survive.</span></h1>
+  <p class="lead">Vortex is a transformation-evaluation system for software built by coding agents. It anticipates change, observes its unfolding, tests its consequences, and governs what enters the codebase.</p>
+  <div class="hero-actions">
+    <a class="button primary" href="#model">Explore the system <span aria-hidden="true">↓</span></a>
+    <a class="button secondary" href="#prediction">See predictive review</a>
+  </div>
+
+  <div class="visual-shell reveal">
+    <div class="visual-top"><span>Transformation convergence</span><span class="live">Continuous evaluation</span></div>
+    <svg class="vortex-svg" viewBox="0 0 900 340" role="img" aria-label="Diagram showing code changes from multiple agents converging through Vortex before reaching the repository">
+      <defs>
+        <radialGradient id="core"><stop stop-color="#eaffff"/><stop offset=".18" stop-color="#9cecf2"/><stop offset=".55" stop-color="#328da8" stop-opacity=".6"/><stop offset="1" stop-color="#328da8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="stream" x1="0" x2="1"><stop stop-color="#829cff" stop-opacity=".12"/><stop offset=".7" stop-color="#83e6f2" stop-opacity=".9"/><stop offset="1" stop-color="#83e6f2" stop-opacity=".18"/></linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <g fill="none" stroke="url(#stream)" stroke-width="2">
+        <path d="M75 65 C220 65 270 130 405 165"/>
+        <path d="M75 165 C210 165 285 165 405 170"/>
+        <path d="M75 265 C220 265 270 205 405 175"/>
+        <path d="M825 65 C680 65 630 130 495 165"/>
+        <path d="M825 265 C680 265 630 205 495 175"/>
+      </g>
+      <g fill="#a9b8d1" font-size="13" font-family="system-ui">
+        <text x="74" y="42">AGENT A</text><text x="74" y="145">AGENT B</text><text x="74" y="244">AGENT C</text>
+        <text x="770" y="42">EVIDENCE</text><text x="775" y="244">REPOSITORY</text>
+      </g>
+      <g fill="#83e6f2"><circle cx="75" cy="65" r="4"/><circle cx="75" cy="165" r="4"/><circle cx="75" cy="265" r="4"/><circle cx="825" cy="65" r="4"/><circle cx="825" cy="265" r="4"/></g>
+      <circle cx="450" cy="170" r="92" fill="#58c9e8" opacity=".12" filter="url(#glow)"/>
+      <circle cx="450" cy="170" r="74" fill="url(#core)"/>
+      <circle cx="450" cy="170" r="39" fill="none" stroke="#9debf2" stroke-opacity=".5"/>
+      <circle cx="450" cy="170" r="23" fill="#163a4c" stroke="#baf8ff" stroke-width="1.5"/>
+      <circle cx="450" cy="170" r="7" fill="#efffff"/>
+      <g fill="#eaf7ff" font-family="system-ui" text-anchor="middle">
+        <text x="450" y="270" font-size="14" font-weight="650" letter-spacing="3">VORTEX</text>
+        <text x="450" y="291" font-size="10" fill="#9db0c7" letter-spacing="1.5">REVIEW · EVIDENCE · CONTINUITY</text>
+      </g>
+      <g fill="none" stroke="#83e6f2" stroke-opacity=".25">
+        <circle cx="450" cy="170" r="57" stroke-dasharray="3 7"/>
+        <circle cx="450" cy="170" r="87" stroke-dasharray="2 9"/>
+      </g>
+    </svg>
+    <div class="visual-bottom">
+      <div class="metric"><b>Anticipate</b><small>Define expected outcomes before completion</small></div>
+      <div class="metric"><b>Evaluate</b><small>Compare observed changes with intent and invariants</small></div>
+      <div class="metric"><b>Learn</b><small>Turn outcomes into accumulated experience</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="wrap" aria-labelledby="model-title">
+  <div class="section-head reveal">
+    <div class="kicker">01 / The shift</div>
+    <h2 id="model-title">From reviewing code<br>to evaluating change.</h2>
+    <p>Traditional tools organize work around files, lines, and pull requests. Vortex organizes it around transformations: what changed, why it changed, what it affects, and what must remain true.</p>
+  </div>
+  <div class="grid3">
+    <article class="card reveal"><div class="num">01 — INTENT</div><h3>What should happen?</h3><p>Capture the objective, scope, required outcomes, and properties that must be preserved before an agent begins.</p></article>
+    <article class="card reveal"><div class="num">02 — TRANSFORMATION</div><h3>What is changing?</h3><p>Track additions, deletions, dependencies, provenance, and interactions as a coherent change rather than isolated diffs.</p></article>
+    <article class="card reveal"><div class="num">03 — CONSEQUENCE</div><h3>What actually happened?</h3><p>Use tests, static analysis, execution evidence, and review to evaluate the resulting system state.</p></article>
+  </div>
+</section>
+
+<section id="prediction" class="wrap" aria-labelledby="prediction-title">
+  <div class="prediction">
+    <div class="reveal">
+      <div class="kicker">02 / Predictive review</div>
+      <h2 id="prediction-title">Anticipate the transformation.</h2>
+      <p style="color:var(--muted);font-size:16px">Vortex does not wait for an agent to finish. It constructs an expected outcome from the declared intent, then watches the transformation unfold.</p>
+      <div class="list" style="margin-top:25px">
+        <div class="list-item"><span class="check">✓</span><div><b>Expected mutations</b><p>What should be added, removed, or modified.</p></div></div>
+        <div class="list-item"><span class="check">✓</span><div><b>Preserved invariants</b><p>What must continue to hold after the change.</p></div></div>
+        <div class="list-item"><span class="check">✓</span><div><b>Negative expectations</b><p>What should not change, even if it is technically reachable.</p></div></div>
+      </div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-title"><strong>Expected vs observed trajectory</strong><span style="color:var(--muted)">Illustrative</span></div>
+      <div class="legend"><span><i style="background:#83e6f2"></i>Expected</span><span><i style="background:#f2c47c"></i>Observed</span></div>
+      <svg class="chart" viewBox="0 0 560 330" role="img" aria-label="Expected transformation trajectory diverges from observed trajectory, creating a review point">
+        <defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#83e6f2" stop-opacity=".2"/><stop offset="1" stop-color="#83e6f2" stop-opacity="0"/></linearGradient></defs>
+        <g stroke="#8293a8" stroke-opacity=".18" stroke-width="1"><path d="M48 30V270H530"/><path d="M48 90H530M48 150H530M48 210H530" stroke-dasharray="3 6"/></g>
+        <path d="M50 240 C115 220 145 185 210 160 S335 95 520 45 L520 270H50Z" fill="url(#area)"/>
+        <path d="M50 240 C115 220 145 185 210 160 S335 95 520 45" fill="none" stroke="#83e6f2" stroke-width="3"/>
+        <path d="M50 240 C115 230 150 210 210 200 S330 208 390 222 S465 225 520 238" fill="none" stroke="#f2c47c" stroke-width="3"/>
+        <path d="M210 160V200" stroke="#f2c47c" stroke-dasharray="4 4"/>
+        <circle cx="210" cy="200" r="6" fill="#f2c47c"/><circle cx="210" cy="160" r="5" fill="#83e6f2"/>
+        <g fill="#9aaabe" font-size="11" font-family="system-ui"><text x="48" y="292">Start</text><text x="490" y="292">End</text><text x="48" y="18">Progress / conformance</text><text x="224" y="183" fill="#f2c47c">Deviation detected</text></g>
+      </svg>
+      <div class="chart-note">A deviation is a question, not automatically a defect. Vortex investigates its cause and impact.</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="control-title">
+  <div class="section-head reveal">
+    <div class="kicker">03 / The control loop</div>
+    <h2 id="control-title">A review system that can act.</h2>
+    <p>Vortex sits between agent-generated changes and integration. It can accept within policy, challenge an agent, escalate uncertainty, or reject an unsafe transformation.</p>
+  </div>
+  <div class="flow reveal">
+    <div class="flow-card"><div class="flow-icon" aria-hidden="true">↗</div><strong>Agents generate</strong><p>Independent coding agents propose changes in isolated workspaces.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="flow-card"><div class="flow-icon" aria-hidden="true">◉</div><strong>Vortex evaluates</strong><p>Intent, trajectory, invariants, evidence, and interactions are examined.</p></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="flow-card"><div class="flow-icon" aria-hidden="true">⌁</div><strong>Controlled integration</strong><p>Only changes permitted by explicit policy reach the canonical branch.</p></div>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin-top:17px">Human oversight remains available for uncertain, high-impact, or explicitly restricted decisions. Model confidence alone never grants authorization.</p>
+</section>
+
+<section id="learning" class="wrap" aria-labelledby="learning-title">
+  <div class="memory-band reveal">
+    <div class="kicker">04 / Accumulated experience</div>
+    <h2 id="learning-title">Every transformation teaches the next review.</h2>
+    <p>Vortex preserves more than a log. It connects what was proposed, what was judged, what evidence showed, and what happened after execution. Over time, that experience can improve review patterns and calibrate predictions without requiring the foundation model to change.</p>
+    <div class="memory-loop">
+      <div class="memory-step"><small>01</small><b>Transformation</b></div>
+      <div class="memory-step"><small>02</small><b>Judgment</b></div>
+      <div class="memory-step"><small>03</small><b>Evidence</b></div>
+      <div class="memory-step"><small>04</small><b>Outcome</b></div>
+      <div class="memory-step"><small>05</small><b>Learning</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="principle" class="quote wrap" aria-labelledby="principle-title">
+  <div class="kicker">The founding principle</div>
+  <blockquote id="principle-title">“Meaning must <span>survive execution.</span>”</blockquote>
+  <p>Vortex — transformation evaluation for autonomous software</p>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span> VORTEX</div>
+  <div>Concept presentation · A new layer for AI-driven software development</div>
+  <div>Anticipate. Observe. Evaluate. Learn.</div>
+</footer>
+
+<script>
+(() => {
+  const items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(item => item.classList.add('visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(item => observer.observe(item));
+})();
+</script>
+</body>
+</html>
